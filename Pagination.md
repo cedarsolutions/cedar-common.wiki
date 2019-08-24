@@ -15,7 +15,7 @@ List<Whatever> list = transaction.getSession().selectList(statement, parameter, 
 PaginatedResults<Whatever> = createPaginatedResults(pagination, rowBounds, list);
 ```
 
-Here is the related utility code, which follows the pattern of the GAE code in [`PaginationUtils`](https://bitbucket.org/cedarsolutions/cedar-common/src/tip/gae/com/cedarsolutions/dao/gae/impl/PaginationUtils.java?at=default).
+Here is the related utility code, which follows the pattern of the GAE code in `PaginationUtils`.
 
 ```
 #!java

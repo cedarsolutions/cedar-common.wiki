@@ -2,7 +2,7 @@ _Note: As of June 2018, this code is only lightly maintained.  It was originally
 
 # Common Java Utilities with Support for GWT 2 and AppEngine
 
-CedarCommon is a library of general Java utility code.  Separate jars also include utilities developed for use with [Google Web Toolkit (GWT v2)](http://code.google.com/webtoolkit/) and [Google AppEngine (GAE)](http://code.google.com/appengine/) using the [Mvp4g](https://code.google.com/p/mvp4g/) model-view-presenter framework.  CedarCommon was  originally developed along with the [Santa Exchange](https://bitbucket.org/cedarsolutions/santa-exchange) GWT demonstration project.  The project was originally maintained at [Google Code](https://code.google.com/p/cedar-common/), but moved here to BitBucket when Google announced retirement of the Google Code service.
+CedarCommon is a library of general Java utility code.  Separate jars also include utilities developed for use with [Google Web Toolkit (GWT v2)](http://code.google.com/webtoolkit/) and [Google AppEngine (GAE)](http://code.google.com/appengine/) using the [Mvp4g](https://code.google.com/p/mvp4g/) model-view-presenter framework.  CedarCommon was  originally developed along with the Santa Exchange GWT demonstration project.  The project was originally maintained at Google Code, but moved to BitBucket when Google announced retirement of the Google Code service, and from there to GitHub when BitBucket announced the retirement of their Mercurial hosting service.
 
 ## Available Documentation
 
@@ -18,31 +18,22 @@ The easiest way to use CedarCommon is via [Maven](http://maven.apache.org/) or a
 
 There are six different packages:
 
-| **Package** | **Code** | **Javadoc** | **Maven** | **Description** |
-|:------------|:---------|:------------|:----------|:----------------|
-| `cedar-common-util` | [Code](https://bitbucket.org/cedarsolutions/cedar-common/src/tip/util//?at=default) | [Javadoc](http://cedarsolutions.bitbucket.io/javadoc/cedar-common/cedar-common-util/index.html) | [Maven](https://repo1.maven.org/maven2/com/googlecode/cedar-common/cedar-common-util/) | General utility code |
-| `cedar-common-gwt` | [Code](https://bitbucket.org/cedarsolutions/cedar-common/src/tip/gwt//?at=default) | [Javadoc](http://cedarsolutions.bitbucket.io/javadoc/cedar-common/cedar-common-gwt/index.html) | [Maven](https://repo1.maven.org/maven2/com/googlecode/cedar-common/cedar-common-gwt/) | Utility code for use with GWT 2 and Mvp4g |
-| `cedar-common-gae` | [Code](https://bitbucket.org/cedarsolutions/cedar-common/src/tip/gae//?at=default) | [Javadoc](http://cedarsolutions.bitbucket.io/javadoc/cedar-common/cedar-common-gae/index.html) | [Maven](https://repo1.maven.org/maven2/com/googlecode/cedar-common/cedar-common-gae/) | Utility code for use with GWT 2 on Google AppEngine |
-| `cedar-common-testutil` | [Code](https://bitbucket.org/cedarsolutions/cedar-common/src/tip/testutil//?at=default) | [Javadoc](http://cedarsolutions.bitbucket.io/javadoc/cedar-common/cedar-common-testutil/index.html) | [Maven](https://repo1.maven.org/maven2/com/googlecode/cedar-common/cedar-common-testutil/) | Utility code for use with junit, such as assertions and test setup |
-| `cedar-common-gwttestutil` | [Code](https://bitbucket.org/cedarsolutions/cedar-common/src/tip/gwttestutil//?at=default) | [Javadoc](http://cedarsolutions.bitbucket.io/javadoc/cedar-common/cedar-common-gwttestutil/index.html) | [Maven](https://repo1.maven.org/maven2/com/googlecode/cedar-common/cedar-common-gwttestutil/) | Utility code for use in testing GWT 2, including a stubbed test runner |
-| `cedar-common-gaetestutil` | [Code](https://bitbucket.org/cedarsolutions/cedar-common/src/tip/gaetestutil//?at=default) | [Javadoc](http://cedarsolutions.bitbucket.io/javadoc/cedar-common/cedar-common-gaetestutil/index.html) | [Maven](https://repo1.maven.org/maven2/com/googlecode/cedar-common/cedar-common-gaetestutil/) | Utility code for use in testing GWT 2 applications on AppEngine |
+| **Package** |**Maven** | **Description** |
+|:------------|----------|:----------------|
+| `cedar-common-util` | [Maven](https://repo1.maven.org/maven2/com/googlecode/cedar-common/cedar-common-util/) | General utility code |
+| `cedar-common-gwt` | [Maven](https://repo1.maven.org/maven2/com/googlecode/cedar-common/cedar-common-gwt/) | Utility code for use with GWT 2 and Mvp4g |
+| `cedar-common-gae` | [Maven](https://repo1.maven.org/maven2/com/googlecode/cedar-common/cedar-common-gae/) | Utility code for use with GWT 2 on Google AppEngine |
+| `cedar-common-testutil` | [Maven](https://repo1.maven.org/maven2/com/googlecode/cedar-common/cedar-common-testutil/) | Utility code for use with junit, such as assertions and test setup |
+| `cedar-common-gwttestutil` | [Maven](https://repo1.maven.org/maven2/com/googlecode/cedar-common/cedar-common-gwttestutil/) | Utility code for use in testing GWT 2, including a stubbed test runner |
+| `cedar-common-gaetestutil` | [Maven](https://repo1.maven.org/maven2/com/googlecode/cedar-common/cedar-common-gaetestutil/) | Utility code for use in testing GWT 2 applications on AppEngine |
 
 The packages are broken up so that it's possible to use the the general utilities without pulling along any GWT or AppEngine dependencies, and so it's possible to use the GWT functionality without pulling along any AppEngine dependencies.  The AppEngine features are designed to be used with GWT and do not stand alone.
-
-## Revision Control
-
-There are several different Mercurial repositories related to CedarCommon, each hosted on on BitBucket.  
-
-| **Project** | **Mercurial URL** | **Description** |
-|:------------|:------------------|:----------------|
-| CedarCommon | https://bitbucket.org/cedarsolutions/cedar-common | Java source code for all Maven components |
-| CedarBuild  | https://bitbucket.org/cedarsolutions/cedar-build | Gradle plugins used to standardize the build process |
 
 ## Dependency Notes
 
 All CedarCommon code is designed to be used with Java 6 and sets a Java 6 source and target compatibility level.  However, recent versions of the AppEngine runtime only work with Java 7.  So, although you can use CedarCommon functionality with Java 6, you'll need a Java 7 JDK to build or test the code.
 
-The GAE-related CedarCommon packages do include Maven dependencies on AppEngine jars.  However, I recommend that you exclude these dependencies in your application and manage them independently.  This way, you can use a newer version than CedarCommon.  I typically don't release a new version of CedarCommon just to bump the GAE version.  For an example of how to do this with Gradle, see the SantaExchange [build.gradle](https://bitbucket.org/cedarsolutions/santa-exchange/src/tip/build.gradle?at=default) file, in the `dependencies` section.
+The GAE-related CedarCommon packages do include Maven dependencies on AppEngine jars.  However, I recommend that you exclude these dependencies in your application and manage them independently.  This way, you can use a newer version than CedarCommon.  I typically don't release a new version of CedarCommon just to bump the GAE version.  For an example of how to do this with Gradle, see the SantaExchange build.gradle file, in the `dependencies` section.
 
 ## Build System
 
